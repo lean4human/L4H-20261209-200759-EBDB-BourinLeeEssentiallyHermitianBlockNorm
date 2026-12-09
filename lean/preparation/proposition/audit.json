@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The range starts at n equal to one, so the scalar case is included. The quantifiers admit zero and singular matrices as well as matrices with repeated singular values.",
+      "clause": "matrix-domain-and-quantifiers",
+      "conclusion": "The proposition concludes essential Hermiticity for the input X. Its coefficients and Hermitian witness may depend on the dimension and X.",
+      "definitions": "The paper treats matrices as operators on complex Euclidean space. A square matrix indexed by Fin n in both positions with entries in ℂ is a complex matrix of that dimension.",
+      "dependencies": "The types use Mathlib natural numbers, finite index types and complex matrices. The quantified dimensions agree with the finite matrices of the cited paper.",
+      "hypotheses": "The only outer restriction is 1 ≤ n. The positivity and norm requirement occurs inside the universal statement over A and B for the already fixed X.",
+      "nonvacuity": "Each positive dimension has matrices such as zero and the identity. For the zero block the completion condition holds by monotonicity of the norm on positive matrices.",
+      "quantifiers": "The source takes an arbitrary X in M_n for arbitrary positive dimension, then tests every possible pair A and B for that same X. The Lean binder order preserves these dependencies.",
+      "scope_and_credit": "The scope is the arbitrary complex off-diagonal block of Bourin and Lee's Conjecture 3.3. The distinct singular values and invertibility in Hayashi's Theorem 3.2 belong to that separate result.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The weak positivity condition includes singular PSD blocks and the zero block, which are allowed by the source's use of positive block matrices.",
+      "clause": "positive-block-completions",
+      "conclusion": "PosSemidef is the antecedent of the inner implication whose consequent is the norm inequality. The entire universally quantified implication is the hypothesis on X.",
+      "definitions": "Matrix.fromBlocks places A and B on the diagonal, X in the upper right and its conjugate transpose Xᴴ in the lower left, as in the source display.",
+      "dependencies": "Mathlib supplies fromBlocks, conjugate transpose and PosSemidef over complex matrices. These express the source block and its positivity over the direct sum.",
+      "hypotheses": "The complete block matrix must be positive semidefinite. This also forces each diagonal block to be positive semidefinite by restriction to its coordinate summand.",
+      "nonvacuity": "Taking A and B both equal to t times the identity for t at least the norm of X yields a positive semidefinite completion by the Cauchy–Schwarz inequality.",
+      "quantifiers": "Every A and B of the same size are tested for each fixed X. The inner implication applies the norm requirement to each pair that passes the positive semidefinite test.",
+      "scope_and_credit": "This clause uses the positive block matrices quantified over in Conjecture 3.3 on page 6, with no extra assumptions on the diagonal blocks.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality is permitted. When X is zero, choosing one diagonal block zero and the other positive semidefinite already gives equality.",
+      "clause": "operator-norm-bound",
+      "conclusion": "The norm of the full block matrix is on the left of ≤ and the norm of A+B is on the right. The universal statement is the premise for essential Hermiticity.",
+      "definitions": "The source uses the infinity-subscript operator norm. The frozen L2Operator scope is the Euclidean induced operator norm on the relevant complex matrix spaces.",
+      "dependencies": "The same L2Operator scope interprets both norms, on the sum index set for the block matrix and on Fin n for A+B. The source describes the operator norm as Schatten infinity.",
+      "hypotheses": "The inequality is required on every positive semidefinite completion of the fixed off-diagonal block, including both singular and positive definite completions.",
+      "nonvacuity": "For X equal to zero, any positive completion has positive diagonal blocks and the block diagonal operator norm is their maximum. Each diagonal block is dominated by their sum, so the universal hypothesis has examples.",
+      "quantifiers": "For every eligible pair A and B, the bound compares the norm of that completion with the norm of its own diagonal sum A+B.",
+      "scope_and_credit": "This is the additive-constant-zero operator-norm bound in Conjecture 3.3. Proposition 3.4 treats the Frobenius norm with the distinct conclusion of normality.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A singleton numerical range is the scalar case. One can take H equal to zero and beta equal to the scalar. This covers dimension one and allows zero coefficients.",
+      "clause": "essentially-hermitian-conclusion",
+      "conclusion": "Lean asserts H.IsHermitian together with X = α • H + β • 1. The numeral 1 denotes the identity matrix of this size, so the equality is the affine expression in the frozen manuscript.",
+      "definitions": "An affine real line containing the numerical range lets one subtract beta times the identity and divide by a nonzero direction alpha, producing a matrix with real numerical range and thus a Hermitian matrix by polarization. The affine expression in turn puts the numerical range on a line.",
+      "dependencies": "The correspondence uses the quadratic form characterization of Hermitian matrices and the affine transformation rule for numerical ranges. Lean uses IsHermitian, scalar multiplication and the matrix identity.",
+      "hypotheses": "The only matrix-specific premise is the universal operator-norm bound on positive completions of that X. The Hermitian condition is imposed on the existential witness H.",
+      "nonvacuity": "Zero is an example of a block satisfying the universal bound, and alpha, beta and H can all be taken as zero. The same witness form includes arbitrary scalar matrices.",
+      "quantifiers": "For every X meeting the universal hypothesis, the conclusion existentially quantifies two complex coefficients and a Hermitian matrix of the same dimension.",
+      "scope_and_credit": "Bourin and Lee state the forward implication. Mhanna's zero-width case gives the reverse direction, and the pinned TrureTuring result proves the recorded forward direction.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "c275f5ab50cf29ae5d0d13230d2c71a8973ff1254b5dcca9d182e59d95e7ccd4",
+  "repository": "lean4human/L4H-20261209-200759-EBDB-BourinLeeEssentiallyHermitianBlockNorm",
+  "reviewer_operation": "site-review-qINOfhxuzSqFBmfwaSJiyKzrG_SuanX9C3Bf_HYUEPY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README and Target.lean capture the whole of Bourin and Lee's Conjecture 3.3 at arXiv:2111.15180v1 page 6, lines 316–323, with the preceding numerical-range definition. The clauses account for the outer dimension and fixed complex block, the universal positive completions, the Euclidean operator-norm inequality and the affine Hermitian conclusion. Real numerical range after translation and rotation is equivalent to Hermiticity by polarization. Conversely an affine image of a Hermitian numerical range lies on a line, allowing a singleton. The conjecture's complete implication agrees with the pinned claim, while the zero-width converse and the separate questions retain their own source locations.",
+  "source_digest": "07236391ffd8fdc824284f08ac726855aaf9e8d9cf5ce40beefce950389a24f6",
+  "target_id": "proposition"
+}
