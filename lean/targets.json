@@ -9,5 +9,34 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-200759-EBDB-BourinLeeEssentiallyHermitianBlockNorm",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $n\\ge 1$ be an integer and let $X\\in M_n(\\mathbb C)$. Suppose that for every $A,B\\in M_n(\\mathbb C)$ for which\n$$\nM(A,X,B)=\\begin{pmatrix}A & X \\\\ X^* & B\\end{pmatrix}\\succeq 0\n$$\nis positive semidefinite, one has\n$$\n\\|M(A,X,B)\\|_{\\mathrm{op}}\\le \\|A+B\\|_{\\mathrm{op}}.\n$$\nProve that $X$ is essentially Hermitian. That is, there exist $\\alpha,\\beta\\in\\mathbb C$ and a Hermitian matrix $H\\in M_n(\\mathbb C)$ such that $X=\\alpha H+\\beta I_n$.",
+          "title": "Bourin–Lee Conjecture 3.3 on essentially Hermitian off-diagonal blocks",
+          "value": "The norm inequalities for all positive completions of a fixed block force its numerical range to lie in an affine real line in the complex plane."
+        },
+        "zh": {
+          "statement": "设 $n\\ge 1$ 为整数，且 $X\\in M_n(\\mathbb C)$。假设对每一对 $A,B\\in M_n(\\mathbb C)$，只要\n$$\nM(A,X,B)=\\begin{pmatrix}A & X \\\\ X^* & B\\end{pmatrix}\\succeq 0\n$$\n是半正定矩阵，就有\n$$\n\\|M(A,X,B)\\|_{\\mathrm{op}}\\le \\|A+B\\|_{\\mathrm{op}}.\n$$\n证明 $X$ 是本质厄米矩阵，即存在 $\\alpha,\\beta\\in\\mathbb C$ 和厄米矩阵 $H\\in M_n(\\mathbb C)$，使得 $X=\\alpha H+\\beta I_n$。",
+          "title": "Bourin–Lee 猜想 3.3：非对角块的本质厄米性",
+          "value": "固定非对角块的所有半正定补全若都满足该范数不等式，则该块的数值域必包含在复平面的一条实仿射直线上。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Jean-Christophe Bourin",
+          "Eun-Young Lee"
+        ],
+        "locator": "§3, Conjecture 3.3, printed and PDF p. 6. The preceding paragraph defines essentially Hermitian matrices by their numerical range.",
+        "path": "README.md",
+        "prior_credit": "Jean-Christophe Bourin and Eun-Young Lee pose the implication in Conjecture 3.3. The zero-width case of Theorem 1.1, which they attribute to Mhanna, gives the converse. Theorem 3.2 reports Hayashi’s normality result under invertibility and distinct singular values.",
+        "revision": "d1e3b7613f271d64927d803d4dc89891fbbc98dc",
+        "sha256": "07236391ffd8fdc824284f08ac726855aaf9e8d9cf5ce40beefce950389a24f6"
+      },
+      "state": "preparing",
+      "target_digest": "11977817e65902ec96fcc551791cb1ffa15b27f3fd4654412ee03d618d31c7f9"
+    }
+  }
 }
