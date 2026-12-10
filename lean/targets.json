@@ -24,6 +24,30 @@
           "value": "固定非对角块的所有半正定补全若都满足该范数不等式，则该块的数值域必包含在复平面的一条实仿射直线上。"
         }
       },
+      "review": {
+        "boundary_cases": "Dimension one, zero and scalar matrices, singular matrices and repeated singular values are allowed. Semidefiniteness admits singular completions and the weak norm inequality admits equality.",
+        "correspondence": {
+          "conclusion": "The same X admits complex coefficients alpha and beta and a Hermitian matrix H of its own size such that X equals alpha times H plus beta times the identity.",
+          "correspondence": "The frozen Lean definition uses Fin n for each block, fromBlocks with conjugate transpose and PosSemidef for eligibility, and the L2 operator norm for the inequality. The identity and entrywise scalar multiplication give the affine conclusion. Translating and rotating the containing line to the real axis gives a real numerical range, which characterizes Hermitian matrices.",
+          "definitions": "Here positive means positive semidefinite, the lower-left block is the conjugate transpose, and the norm is the Euclidean operator norm. An essentially Hermitian matrix has numerical range contained in an affine real line, with singleton range allowed.",
+          "hypotheses": "For each positive integer n and each fixed complex n by n matrix X, every pair of complex diagonal blocks A and B whose block matrix is positive semidefinite must satisfy the displayed bound.",
+          "reviewer": "site-review-qINOfhxuzSqFBmfwaSJiyKzrG_SuanX9C3Bf_HYUEPY",
+          "scope": "The target is the forward implication asked in Conjecture 3.3. The cited zero-width result gives the converse. The additional normality theorem, the Frobenius characterization and the paper's sharpness and Schatten exponent questions each have their own hypotheses and conclusions.",
+          "source_statement": "Conjecture 3.3 on page 6 of arXiv:2111.15180v1 says that the operator-norm inequality for all positive block matrices with a fixed off-diagonal block forces that block to be essentially Hermitian."
+        },
+        "dependencies": "The frozen target imports Mathlib for finite complex matrices, conjugate transpose, positive semidefiniteness, the Euclidean operator norm and Hermitian matrices. The source equivalence uses the characterization of Hermitian matrices by real numerical range.",
+        "domains": "Positive finite n indexes square complex blocks on Fin n. The full matrix acts on the direct sum of the two n-dimensional Euclidean spaces, and the coefficients in the conclusion range over all complex numbers.",
+        "evidence": {
+          "audit_sha256": "8f0dc2ad2970c990e360eea1717be762af7cbe0f3a1d3f656ae089565bfb5d3f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "c275f5ab50cf29ae5d0d13230d2c71a8973ff1254b5dcca9d182e59d95e7ccd4"
+        },
+        "nonvacuity": "For any fixed X one may use A and B equal to t times the identity with t at least the operator norm of X, giving a positive semidefinite block matrix. For X equal to zero every eligible completion is block diagonal, and the larger of the two diagonal norms is bounded by the norm of their positive sum.",
+        "preparer": "site-publication-d1e3b7613f271d64927d803d4dc89891fbbc98dc",
+        "reviewer": "site-review-qINOfhxuzSqFBmfwaSJiyKzrG_SuanX9C3Bf_HYUEPY",
+        "source_sha256": "07236391ffd8fdc824284f08ac726855aaf9e8d9cf5ce40beefce950389a24f6",
+        "target_digest": "11977817e65902ec96fcc551791cb1ffa15b27f3fd4654412ee03d618d31c7f9"
+      },
       "source": {
         "authors": [
           "Jean-Christophe Bourin",
@@ -35,7 +59,7 @@
         "revision": "d1e3b7613f271d64927d803d4dc89891fbbc98dc",
         "sha256": "07236391ffd8fdc824284f08ac726855aaf9e8d9cf5ce40beefce950389a24f6"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "11977817e65902ec96fcc551791cb1ffa15b27f3fd4654412ee03d618d31c7f9"
     }
   }

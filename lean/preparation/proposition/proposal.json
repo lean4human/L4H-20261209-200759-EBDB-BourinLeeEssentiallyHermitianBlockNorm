@@ -1,0 +1,94 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $n\\ge 1$ be an integer and let $X\\in M_n(\\mathbb C)$. Suppose that for every $A,B\\in M_n(\\mathbb C)$ for which",
+      "id": "matrix-domain-and-quantifiers",
+      "lean_fragment": "  ∀ (n : ℕ), 1 ≤ n → ∀ X : Matrix (Fin n) (Fin n) ℂ,\n    (∀ A B : Matrix (Fin n) (Fin n) ℂ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nM(A,X,B)=\\begin{pmatrix}A & X \\\\ X^* & B\\end{pmatrix}\\succeq 0\n$$\nis positive semidefinite, one has",
+      "id": "positive-block-completions",
+      "lean_fragment": "(Matrix.fromBlocks A X Xᴴ B).PosSemidef →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\|M(A,X,B)\\|_{\\mathrm{op}}\\le \\|A+B\\|_{\\mathrm{op}}.\n$$",
+      "id": "operator-norm-bound",
+      "lean_fragment": "‖Matrix.fromBlocks A X Xᴴ B‖ ≤ ‖A + B‖) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that $X$ is essentially Hermitian. That is, there exist $\\alpha,\\beta\\in\\mathbb C$ and a Hermitian matrix $H\\in M_n(\\mathbb C)$ such that $X=\\alpha H+\\beta I_n$.",
+      "id": "essentially-hermitian-conclusion",
+      "lean_fragment": "    ∃ (α β : ℂ) (H : Matrix (Fin n) (Fin n) ℂ),\n      H.IsHermitian ∧ X = α • H + β • 1",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-d1e3b7613f271d64927d803d4dc89891fbbc98dc",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target gives the universal completion test in every positive finite dimension and expresses the numerical-range conclusion by an affine combination of a Hermitian matrix and the identity.",
+      "credit": "Jean-Christophe Bourin and Eun-Young Lee posed Conjecture 3.3 in arXiv:2111.15180v1. The paper credits Mhanna for the zero-width case of Theorem 1.1 and Hayashi for the conditional normality result in Theorem 3.2. The cited TrureTuring declaration proves Conjecture 3.3.",
+      "motivation": "Positive block-matrix norm inequalities compare the full matrix with the sum of its diagonal blocks. Bourin and Lee ask what geometry of the fixed off-diagonal block is forced when the bound holds for every positive completion.",
+      "statement": "Let $n\\ge 1$ be an integer and let $X\\in M_n(\\mathbb C)$. Suppose that for every $A,B\\in M_n(\\mathbb C)$ for which\n$$\nM(A,X,B)=\\begin{pmatrix}A & X \\\\ X^* & B\\end{pmatrix}\\succeq 0\n$$\nis positive semidefinite, one has\n$$\n\\|M(A,X,B)\\|_{\\mathrm{op}}\\le \\|A+B\\|_{\\mathrm{op}}.\n$$\nProve that $X$ is essentially Hermitian. That is, there exist $\\alpha,\\beta\\in\\mathbb C$ and a Hermitian matrix $H\\in M_n(\\mathbb C)$ such that $X=\\alpha H+\\beta I_n$.",
+      "title": "Bourin–Lee Conjecture 3.3 on essentially Hermitian off-diagonal blocks"
+    },
+    "zh": {
+      "contribution": "Lean 命题覆盖所有正的有限维数，保留对半正定补全的全称条件，并用厄米矩阵和单位矩阵的仿射表示刻画数值域结论。",
+      "credit": "Jean-Christophe Bourin 与 Eun-Young Lee 在 arXiv:2111.15180v1 提出猜想 3.3。论文将定理 1.1 的零宽度情形归功于 Mhanna，并引述 Hayashi 的有条件正规性结果。所引 TrureTuring 声明证明猜想 3.3。",
+      "motivation": "半正定块矩阵的范数不等式将整个分块矩阵与对角块之和相比较。Bourin 与 Lee 询问，对固定的非对角块，所有半正定补全都满足此界时，其数值域必具有什么几何性质。",
+      "statement": "设 $n\\ge 1$ 为整数，且 $X\\in M_n(\\mathbb C)$。假设对每一对 $A,B\\in M_n(\\mathbb C)$，只要\n$$\nM(A,X,B)=\\begin{pmatrix}A & X \\\\ X^* & B\\end{pmatrix}\\succeq 0\n$$\n是半正定矩阵，就有\n$$\n\\|M(A,X,B)\\|_{\\mathrm{op}}\\le \\|A+B\\|_{\\mathrm{op}}.\n$$\n证明 $X$ 是本质厄米矩阵，即存在 $\\alpha,\\beta\\in\\mathbb C$ 和厄米矩阵 $H\\in M_n(\\mathbb C)$，使得 $X=\\alpha H+\\beta I_n$。",
+      "title": "Bourin–Lee 猜想 3.3：非对角块的本质厄米性"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-200759-EBDB-BourinLeeEssentiallyHermitianBlockNorm",
+  "review_scope": {
+    "boundary_cases": "Dimension one, zero and scalar matrices, singular matrices and repeated singular values are allowed. Semidefiniteness admits singular completions and the weak norm inequality admits equality.",
+    "correspondence": {
+      "conclusion": "The same X admits complex coefficients alpha and beta and a Hermitian matrix H of its own size such that X equals alpha times H plus beta times the identity.",
+      "correspondence": "The frozen Lean definition uses Fin n for each block, fromBlocks with conjugate transpose and PosSemidef for eligibility, and the L2 operator norm for the inequality. The identity and entrywise scalar multiplication give the affine conclusion. Translating and rotating the containing line to the real axis gives a real numerical range, which characterizes Hermitian matrices.",
+      "definitions": "Here positive means positive semidefinite, the lower-left block is the conjugate transpose, and the norm is the Euclidean operator norm. An essentially Hermitian matrix has numerical range contained in an affine real line, with singleton range allowed.",
+      "hypotheses": "For each positive integer n and each fixed complex n by n matrix X, every pair of complex diagonal blocks A and B whose block matrix is positive semidefinite must satisfy the displayed bound.",
+      "reviewer": "site-review-qINOfhxuzSqFBmfwaSJiyKzrG_SuanX9C3Bf_HYUEPY",
+      "scope": "The target is the forward implication asked in Conjecture 3.3. The cited zero-width result gives the converse. The additional normality theorem, the Frobenius characterization and the paper's sharpness and Schatten exponent questions each have their own hypotheses and conclusions.",
+      "source_statement": "Conjecture 3.3 on page 6 of arXiv:2111.15180v1 says that the operator-norm inequality for all positive block matrices with a fixed off-diagonal block forces that block to be essentially Hermitian."
+    },
+    "dependencies": "The frozen target imports Mathlib for finite complex matrices, conjugate transpose, positive semidefiniteness, the Euclidean operator norm and Hermitian matrices. The source equivalence uses the characterization of Hermitian matrices by real numerical range.",
+    "domains": "Positive finite n indexes square complex blocks on Fin n. The full matrix acts on the direct sum of the two n-dimensional Euclidean spaces, and the coefficients in the conclusion range over all complex numbers.",
+    "nonvacuity": "For any fixed X one may use A and B equal to t times the identity with t at least the operator norm of X, giving a positive semidefinite block matrix. For X equal to zero every eligible completion is block diagonal, and the larger of the two diagonal norms is bounded by the norm of their positive sum.",
+    "preparer": "site-publication-d1e3b7613f271d64927d803d4dc89891fbbc98dc",
+    "reviewer": "site-review-qINOfhxuzSqFBmfwaSJiyKzrG_SuanX9C3Bf_HYUEPY",
+    "source_sha256": "07236391ffd8fdc824284f08ac726855aaf9e8d9cf5ce40beefce950389a24f6",
+    "target_digest": "11977817e65902ec96fcc551791cb1ffa15b27f3fd4654412ee03d618d31c7f9"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Jean-Christophe Bourin",
+      "Eun-Young Lee"
+    ],
+    "locator": "§3, Conjecture 3.3, printed and PDF p. 6. The preceding paragraph defines essentially Hermitian matrices by their numerical range.",
+    "path": "README.md",
+    "prior_credit": "Jean-Christophe Bourin and Eun-Young Lee pose the implication in Conjecture 3.3. The zero-width case of Theorem 1.1, which they attribute to Mhanna, gives the converse. Theorem 3.2 reports Hayashi’s normality result under invertibility and distinct singular values.",
+    "revision": "d1e3b7613f271d64927d803d4dc89891fbbc98dc",
+    "sha256": "07236391ffd8fdc824284f08ac726855aaf9e8d9cf5ce40beefce950389a24f6"
+  },
+  "source_digest": "07236391ffd8fdc824284f08ac726855aaf9e8d9cf5ce40beefce950389a24f6",
+  "sources": {
+    "README.md": {
+      "sha256": "07236391ffd8fdc824284f08ac726855aaf9e8d9cf5ce40beefce950389a24f6"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Matrix\nopen scoped Matrix.Norms.L2Operator ComplexOrder MatrixOrder\n\n/-- Bourin and Lee, arXiv:2111.15180v1, Conjecture 3.3. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ), 1 ≤ n → ∀ X : Matrix (Fin n) (Fin n) ℂ,\n    (∀ A B : Matrix (Fin n) (Fin n) ℂ,\n      (Matrix.fromBlocks A X Xᴴ B).PosSemidef →\n        ‖Matrix.fromBlocks A X Xᴴ B‖ ≤ ‖A + B‖) →\n    ∃ (α β : ℂ) (H : Matrix (Fin n) (Fin n) ℂ),\n      H.IsHermitian ∧ X = α • H + β • 1\n",
+    "state": "preparing",
+    "target_digest": "11977817e65902ec96fcc551791cb1ffa15b27f3fd4654412ee03d618d31c7f9"
+  },
+  "target_id": "proposition"
+}
